@@ -2,6 +2,8 @@ import { createBrowserRouter } from "react-router-dom";
 import App from "../App";
 import Home from "../pages/Home";
 import SerachPage from "../pages/SerachPage";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
 
 
 const router = createBrowserRouter([
@@ -16,6 +18,14 @@ const router = createBrowserRouter([
             {
                 path: "search",
                 element: <SerachPage/>
+            },
+            {
+                path: "login",
+                element:<Login/>
+            },
+            {
+                path: "register",
+                element:<Register/>
             }
         ]
     }

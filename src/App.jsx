@@ -4,6 +4,8 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 /* remix icon */
 import 'remixicon/fonts/remixicon.css'
+import 'react-toastify/dist/ReactToastify.css';
+
 
 
 const App = () => {
