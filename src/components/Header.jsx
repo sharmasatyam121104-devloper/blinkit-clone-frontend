@@ -1,17 +1,36 @@
-import React from "react";
-// import logo from "../assets/del.png";
+import React, { useState } from "react";
 import Search from "./Search";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";   // ✅ add this import
 import useMobile from "../hooks/useMobile";
+import Usermenu from "./Usermenu";
 
 const Header = () => {
   const [isMobile] = useMobile();
   const location = useLocation();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const isSearchPage = location.pathname === "/search";
+  
+  const user = useSelector( (state) => state.user); //
 
-  const redirectToLoginPage = ()=>{
-          navigate("/login")
+  const [openUserMenu,setOpenUserMenu] = useState(false)
+
+  const redirectToLoginPage = () => {
+    navigate("/login");
+  };
+
+  const handleCloseUserMenu=()=>{
+   
+    setOpenUserMenu(false)
+  }
+
+  const handleMobileUser = ()=>{
+     if(!user._id){
+      navigate('/login')
+      return
+     }
+
+     navigate('/user')
   }
 
   return (
@@ -46,27 +65,52 @@ const Header = () => {
 
             {/* user icons only for mobile display */}
             <div className="lg:hidden block">
-              <button className="text-neutral-500">
+              <button className="text-neutral-500" onClick={handleMobileUser}>
                 <i className="ri-account-circle-fill text-6xl"></i>
               </button>
             </div>
                {/* user icons only for laptop display */}
             <div className="hidden lg:flex items-center gap-10">
-              <button onClick={redirectToLoginPage}
-              className="text-lg font-semibold cursor-pointer bg-indigo-600 p-3 rounded-lg text-white"
-              >
-              Login
-              </button>
-              <button className="flex items-center gap-2 bg-green-500 p-2 px-2 rounded cursor-pointer hover:bg-green-700 text-white">
-                {/* add to cart icon */}
-                <div className="animate-bounce">
-                  <i class="ri-shopping-cart-line text-2xl  py-1"></i>
-                </div>
-                <div className="semi-bold">
-                  <p>MyCart</p>
-                </div>
-              </button>
-            </div>
+  {user?._id ? (
+    <div className="relative">
+      {/* Clickable account button */}
+      <div
+        className="flex items-center gap-2 cursor-pointer"
+        onClick={() => setOpenUserMenu(!openUserMenu)}
+      >
+        <p>Account</p>
+        <i className={`ri-arrow-${openUserMenu ? "up" : "down"}-s-fill mt-1 text-2xl`}></i>
+      </div>
+
+      {/* Dropdown menu */}
+      {openUserMenu && (
+        <div className="absolute right-0 top-14">
+          <div className="bg-white lg:shadow-lg rounded p-4 min-w-52">
+            <Usermenu close={handleCloseUserMenu} />
+          </div>
+        </div>
+      )}
+    </div>
+  ) : (
+    <button
+      onClick={redirectToLoginPage}
+      className="text-lg font-semibold cursor-pointer bg-indigo-600 p-3 rounded-lg text-white"
+    >
+      Login
+    </button>
+  )}
+
+  {/* MyCart button */}
+  <button className="flex items-center gap-2 bg-green-500 p-2 px-2 rounded cursor-pointer hover:bg-green-700 text-white">
+    <div className="animate-bounce">
+      <i className="ri-shopping-cart-line text-2xl py-1"></i>
+    </div>
+    <div className="semi-bold">
+      <p>MyCart</p>
+    </div>
+  </button>
+</div>
+
           </div>
         </div>
       )}
@@ -74,6 +118,7 @@ const Header = () => {
       <div className="container mx-auto px-2 mt-2 lg:hidden">
         <Search />
       </div>
+       
     </header>
   );
 };

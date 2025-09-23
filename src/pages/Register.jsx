@@ -180,7 +180,7 @@ const Register = () => {
                             : "bg-gray-500"
                         } w-full text-white font-semibold py-2.5 rounded shadow-md transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-1 cursor-pointer`}
                         >
-            Submit
+            Register
           </button>
         </form>
 

@@ -4,6 +4,15 @@ import Home from "../pages/Home";
 import SerachPage from "../pages/SerachPage";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
+import ForgotPassword from "../pages/ForgotPassword";
+import OtpVerification from "../pages/OtpVerification";
+import ResetPassword from "../pages/ResetPassword";
+import UserMenuMobile from "../pages/UserMenuMobile";
+import Dashboard from "../layout/Dashboard";
+import Profile from "../pages/Profile";
+import MyOrder from '../pages/MyOrder'
+import Address from "../pages/Address";
+import UserSetting from "../pages/UserSetting";
 
 
 const router = createBrowserRouter([
@@ -26,7 +35,45 @@ const router = createBrowserRouter([
             {
                 path: "register",
                 element:<Register/>
+            },
+            {
+                path: "forgot-password",
+                element:<ForgotPassword/>
+            },
+            {
+                path: "verification-otp",
+                element:<OtpVerification/>
+            },
+            {
+                path:"reset-password",
+                element: <ResetPassword/>
+            },
+            {
+                path:"user",
+                element: <UserMenuMobile/>
+            },
+            {
+                path:"dashboard",
+                element: <Dashboard/>,
+                children : [
+                    {
+                        path : "profile",
+                        element:<Profile/>
+                    },{
+                        path : "myorders",
+                        element:<MyOrder/>
+                    },
+                    {
+                        path:"address",
+                        element:<Address/>
+                    },
+                    {
+                        path:"settings",
+                        element:<UserSetting/>
+                    }
+                ]
             }
+
         ]
     }
 ])
